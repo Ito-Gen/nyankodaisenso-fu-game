@@ -6,7 +6,7 @@ export class Game {
         this.width = width;
         this.height = height;
         this.soundManager = soundManager;
-        this.levelWidth = 2000;
+        this.levelWidth = width; // Fit to screen width
         this.groundLevel = height - 50;
 
         this.camera = { x: 0 };
@@ -110,6 +110,9 @@ export class Game {
 
         const stageDisplay = document.getElementById('stage-display');
         if (stageDisplay) stageDisplay.innerText = `Stage ${this.stage}`;
+
+        // Ensure BGM is playing (it stops on Game Over)
+        if (this.soundManager) this.soundManager.startBgm();
     }
 
     clampCamera() {

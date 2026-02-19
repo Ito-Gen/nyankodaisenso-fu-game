@@ -49,9 +49,11 @@ window.addEventListener('load', function () {
             if (game) {
                 game.width = canvas.width;
                 game.height = canvas.height;
+                game.levelWidth = canvas.width; // Keep fitting to screen
                 game.groundLevel = canvas.height - 50;
                 // Update base positions
                 game.playerBase.y = game.groundLevel - 150;
+                game.enemyBase.x = game.levelWidth - 200; // Update enemy base X
                 game.enemyBase.y = game.groundLevel - 150;
                 // Update unit positions
                 game.playerUnits.forEach(u => u.y = game.groundLevel - u.height);
